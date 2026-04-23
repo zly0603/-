@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: love-climb-api
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python main_sqlite.py"
+    envVars:
+      - key: DB_PATH
+        value: /opt/render/project/src/love_climb.db
+    disk:
+      name: love-climb-data
+      mountPath: /opt/render/project/data
+      sizeGB: 1

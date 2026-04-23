@@ -1,0 +1,10 @@
+services:
+  love-climb:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DB_PATH=/app/data/love_climb.db
+    restart: unless-stopped
